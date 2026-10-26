@@ -3,13 +3,13 @@ import glob
 import numpy as np
 import warnings
 import os
-import pkg_resources
+from ._resources import resource_filename
 from astropy.io import fits, ascii
 from copy import deepcopy
 import pdb
 
 path_to_defaults = "params/default_params.yaml"
-defaultParamPath = pkg_resources.resource_filename('jtow',path_to_defaults)
+defaultParamPath = resource_filename('jtow',path_to_defaults)
 defaultParam = jtow.read_yaml(defaultParamPath)
 
 class auto_jtow(object):

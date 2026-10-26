@@ -10,7 +10,7 @@ import yaml
 import pdb
 from scipy import ndimage
 from copy import deepcopy
-import pkg_resources
+from ._resources import resource_filename
 import os
 import glob
 import crds

@@ -27,7 +27,7 @@ import yaml
 import pdb
 from scipy import ndimage
 from copy import deepcopy
-import pkg_resources
+from ._resources import resource_filename
 from configparser import ConfigParser
 
 # Individual steps that make up calwebb_detector1
@@ -62,7 +62,7 @@ from . import temporal_clean
 from . import make_WL_cube
 
 path_to_defaults = "params/default_params.yaml"
-defaultParamPath = pkg_resources.resource_filename('jtow',path_to_defaults)
+defaultParamPath = resource_filename('jtow',path_to_defaults)
 
 
 def read_yaml(filePath):

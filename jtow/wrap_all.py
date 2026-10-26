@@ -10,32 +10,32 @@ from astropy.table import Table
 from astropy.io import fits, ascii
 import pdb
 from tshirt.pipeline import phot_pipeline, spec_pipeline
-import pkg_resources
+from ._resources import resource_filename
 import multiprocessing
 
 path_to_defaults_tshirt_nrc_phot = "params/default_tshirt_nrc_phot_params.yaml"
-defaultParamPath_tshirt_nrc_phot = pkg_resources.resource_filename('jtow',path_to_defaults_tshirt_nrc_phot)
-defaultParamPath_jtow_nrcalong = pkg_resources.resource_filename('jtow',
+defaultParamPath_tshirt_nrc_phot = resource_filename('jtow',path_to_defaults_tshirt_nrc_phot)
+defaultParamPath_jtow_nrcalong = resource_filename('jtow',
                                                                  'params/default_jtow_nrcalong.yaml')
-defaultParamPath_jtow_nrc_SW = pkg_resources.resource_filename('jtow',
+defaultParamPath_jtow_nrc_SW = resource_filename('jtow',
                                                                'params/default_jtow_nrc_short.yaml')
-defaultParamPath_tshirt_nrc_spec = pkg_resources.resource_filename('jtow',
+defaultParamPath_tshirt_nrc_spec = resource_filename('jtow',
                                                                'params/default_tshirt_nrc_spec_params.yaml')
-defaultParamPath_jtow_nrs_prism = pkg_resources.resource_filename('jtow',
+defaultParamPath_jtow_nrs_prism = resource_filename('jtow',
                                                                   'params/default_nrs_prism.yaml')
 
-defaultParamPath_tshirt_nrs_prism = pkg_resources.resource_filename('jtow',
+defaultParamPath_tshirt_nrs_prism = resource_filename('jtow',
                                                                   'params/default_tshirt_nrs_prism.yaml')
 
-defaultParamPath_jtow_nrs_grating = pkg_resources.resource_filename('jtow',
+defaultParamPath_jtow_nrs_grating = resource_filename('jtow',
                                                                'params/default_nrs_grating.yaml')
 
-defaultParamPath_tshirt_nrs_grating = pkg_resources.resource_filename('jtow',
+defaultParamPath_tshirt_nrs_grating = resource_filename('jtow',
                                                                'params/default_tshirt_nrs_grating.yaml')
 
-defaultParamPath_jtow_miri = pkg_resources.resource_filename('jtow',
+defaultParamPath_jtow_miri = resource_filename('jtow',
                                                              'params/default_miri_lrs.yaml')
-defaultParamPath_tshirt_lrs = pkg_resources.resource_filename('jtow',
+defaultParamPath_tshirt_lrs = resource_filename('jtow',
                                                              'params/default_tshirt_miri_lrs.yaml')
 
 tshirt_baseDir = phot_pipeline.get_baseDir()

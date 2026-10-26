@@ -3,6 +3,7 @@
 
 from astroquery.mast import Observations
 from astroquery.mast.missions import MastMissions
+from astroquery.exceptions import LoginError
 import http
 import os
 import pdb
@@ -33,6 +34,11 @@ def do_download(propID=1185,obsNum=103,downloadAll=True,
                                products=products,
                                cache=cache)
             attempt = max_attempts + 1
+        except LoginError as e:
+            ## Retrying will not fix an invalid token, so stop the loop
+            print("Login failed, not retrying: {}".format(e))
+            res = []
+            break
         except:
             print("Download failed.")
             attempt = attempt + 1

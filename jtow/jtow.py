@@ -123,7 +123,6 @@ class jw(object):
             warnings.warn("This code will modify the uncal file NOUTPUTS. This is DANGEROUS. Only use for older mirage simulations that lacked NOUTPUTS keyword")
 
         self.set_up_crds()
-        self.set_up_dirs()
         self.get_files()
         
         self.make_descrip()
@@ -198,20 +197,19 @@ class jw(object):
         
     
     def get_files(self):
-        
-        all_uncal_files = [] 
-        #output_dir = '/fenrirdata1/es_tso/sim_data/mirage_035_hatp14_short_for_pipe_tests/stsci_proc/'
-        #output_dir = '/fenrirdata1/es_tso/sim_data/mirage_032_hatp14_car33_no_backg/stsci_proc/'
-        #output_dir = '/fenrirdata1/es_tso/sim_data/mirage_032_hatp14_car33_no_backg/stsci_proc_003_es_refcor/'
-        #rawFileSearch = "/fenrirdata1/es_tso/sim_data/mirage_029_hd189733b_transit/raw/*nrca1_uncal.fits"
-        #output_dir = '/fenrirdata1/es_tso/sim_data/mirage_029_hd189733b_transit/proc_roeba_nrca1/'
-        #rawFileSearch = "/fenrirdata1/es_tso/sim_data/mirage_029_hd189733b_transit/raw/*nrca1_uncal.fits"
-        #rawFileSearch = "/fenrirdata1/es_tso/sim_data/mirage_037_hatp14_lower_well_frac/raw/*nrca3_uncal.fits"
-        #output_dir = "/fenrirdata1/es_tso/sim_data/mirage_037_hatp14_lower_well_frac/proc_roeba_nrca3"
+        """Find the input files and prepare the output directories."""
+        pattern = self.param['rawFileSearch']
+        rawList = np.sort(glob.glob(pattern))
+        if rawList.size == 0:
+            raise FileNotFoundError(
+                "No files matched rawFileSearch: {}. Set rawFileSearch in "
+                "your parameter file or directParam.".format(
+                    os.path.abspath(pattern)))
 
-        
-        rawList = np.sort(glob.glob(self.param['rawFileSearch']))
-        
+        # Create directories only after finding input, but before any
+        # optional updates to the input headers.
+        self.set_up_dirs()
+        all_uncal_files = []
         for fitsName in rawList: #Grabbing only these files from the directory
             if self.param['add_noutputs_keyword'] == True:
                 HDUList = fits.open(fitsName, 'update')
